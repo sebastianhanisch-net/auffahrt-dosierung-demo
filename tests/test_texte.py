@@ -51,8 +51,7 @@ def test_readme_nennt_modell_und_methodik_wie_der_code():
     assert "auf 40 Profilen gewählt" in README and "auf 100 anderen Profilen bewertet" in README
     assert "Q = 7500 Fz/h" in README and "ρ_c = 75 Fz/km" in README and "24 Zellen, Zeitschritt Δt = 10 s" in README
     assert (S.Q_CAP, S.RHO_C, S.ZELLEN, S.DT_S) == (7500.0, 75.0, 24, 10.0)
-    assert "Port 11313" in README
-    assert "port = 11313" in (WURZEL / ".streamlit" / "config.toml").read_text(encoding="utf-8")
+    assert "port" not in (WURZEL / ".streamlit" / "config.toml").read_text(encoding="utf-8")  # Streamlit Cloud prüft Port 8501
 
 
 def test_readme_hat_den_platzhalter_fuer_den_fuss_und_keine_todos():

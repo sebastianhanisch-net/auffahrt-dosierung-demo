@@ -224,7 +224,7 @@ Nicht geprüft: der Browser (Darstellung, Mausbedienung), ein Lauf unter Linux u
 |---|---|
 | `.github/workflows/tests.yml` | CI: Push, Pull Request, wöchentlicher Canary |
 | `.gitignore` | venv, Caches, Streamlit-Secrets, Zwischenstand der Messläufe |
-| `.streamlit/config.toml` | Streamlit-Einstellungen (Port 11313, keine Nutzungsstatistik) |
+| `.streamlit/config.toml` | Streamlit-Einstellungen (keine Nutzungsstatistik) |
 | `app.py` | Streamlit-App: Ergebnis, vier Kernfragen, zwei Experimente, Grenzen, Annahmen, 📐-Expander |
 | `modul_frisch.py` | lädt geänderte Hilfsmodule nach einem Update der Cloud neu (Kopie aus der ersten Demo der Linie) |
 | `requirements-dev.txt` | Laufzeit plus pytest |
