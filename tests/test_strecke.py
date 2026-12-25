@@ -37,7 +37,7 @@ def test_rechteck_ohne_abfall_hand_156(rechteck):
 
 
 def test_sprungnachfrage_alinea_dosiert_nie(rechteck):
-    """Bei sprunghafter Nachfrage ist der Stau da, bevor die gemessene Dichte unter den Sollwert fällt: die Rate bleibt bei 1800, das Ergebnis ist das ohne Dosierung."""
+    """Bei sprunghafter Nachfrage misst die Zelle hinter der Einfädelung nach dem Zusammenbruch (1 − δ) ρ_c, also weniger als den Sollwert: die Rate bleibt bei 1800, das Ergebnis ist das ohne Dosierung."""
     ohne = S.simuliere(rechteck["haupt"], rechteck["rampe"], ("keine",), 0.10, "schwelle", INF, rechteck["p"])
     mit = S.simuliere(rechteck["haupt"], rechteck["rampe"], ("alinea", 200.0, 0.94), 0.10, "schwelle", INF, rechteck["p"])
     assert mit["rate_min"] == S.RATE_MAX
@@ -69,7 +69,7 @@ def test_anstieg_basiswerte(anstieg_laeufe):
 
 
 def test_vorzeichen_in_der_strecke_folgt_dem_sollwert(anstieg_laeufe):
-    """Abfall 10 % (1 − δ = 0,90): κ 0,88 verliert (Hand: Verlust), κ 0,94 gewinnt, κ 0,98 greift zu spät ein (gleich ohne Dosierung); der Umschlag liegt zwischen 0,90 und 0,92."""
+    """Abfall 10 % (1 − δ = 0,90): κ 0,88 verliert (Hand: Verlust), κ 0,94 gewinnt, κ 0,98 greift nie ein (gleich ohne Dosierung); der Umschlag liegt zwischen 0,90 und 0,92."""
     ohne = anstieg_laeufe[(0.10, "keine")]["verzoegerung"]
     assert anstieg_laeufe[(0.10, 0.88)]["verzoegerung"] > ohne
     assert anstieg_laeufe[(0.10, 0.90)]["verzoegerung"] > 1.15 * ohne          # in der Strecke schon ein deutlicher Verlust

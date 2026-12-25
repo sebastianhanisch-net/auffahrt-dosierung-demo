@@ -6,6 +6,7 @@ import math
 import sys
 from pathlib import Path
 
+import pytest
 
 WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / "tools"))
@@ -154,6 +155,42 @@ def test_sprung_und_anstieg_stehen_so_im_text():
     assert [round(g(k), 1) for k in (0.88, 0.9, 0.94)] == [-49.7, -22.7, 24.2] and abs(g(0.98)) < 1e-9
     for text in ("608,2 Fz·h", "(−49,7 und −22,7 %)", "+24,2 %", "bei 0,98 dosiert sie nicht mehr"):
         assert text in README, text
+
+
+def test_sprungfall_dichte_bleibt_unter_dem_sollwert():
+    """README, App und Verdikt: nach dem Zusammenbruch misst Zelle 13 im Sprungfall 67,5 Fz/km, weniger als den Sollwert 70,5; ALINEA bremst deshalb nie."""
+    import numpy as np
+    import rmd_strecke as S
+    n = int(round(1.0 / S.DT))
+    r = S.simuliere(np.full(n, 6000.0), np.full(n, 1800.0), ("alinea", 200.0, 0.94), 0.10, "schwelle", p_haupt=0.8, verlauf=True)
+    z = r["verlauf"]
+    nach = [d for d, t in zip(z["dichte"], z["t"]) if 3.0 <= t <= 60.0]
+    assert nach and min(nach) == pytest.approx(67.5) and max(z["dichte"]) == pytest.approx(67.5)
+    assert 0.94 * S.RHO_C == pytest.approx(70.5) and r["rate_min"] == S.RATE_MAX
+    for text in (README, E.verdikt_sprung_anstieg(DATEN["hand"])[1], (WURZEL / "app.py").read_text(encoding="utf-8")):
+        assert "67,5 Fz/km" in text and "70,5 Fz/km" in text
+        assert "bevor die gemessene Dichte" not in text
+
+
+def test_anstieg_sollwert_098_wird_vor_dem_zusammenbruch_nicht_erreicht():
+    """App zu Experiment 2: im Anstiegsbeispiel (Abfall 10 %, K_R 50) bleibt die Dichte bei Sollwert 0,98 darunter; nach dem Zusammenbruch misst Zelle 13 (1 − δ) ρ_c."""
+    import rmd_nachfrage as N
+    import rmd_strecke as S
+    a = N.trapez_nachfrage(0.55, 1.04, 1 / 3, 1.0, 0.5, 1800.0 / 7800.0)
+    r = S.simuliere(a["haupt"], a["rampe"], ("alinea", 50.0, 0.98), 0.10, "schwelle", p_haupt=a["p"], verlauf=True)
+    z = r["verlauf"]
+    assert any(z["abfall"]) and r["rate_min"] == S.RATE_MAX
+    assert max(z["dichte"]) < 0.98 * S.RHO_C
+    assert z["dichte"][z["abfall"].index(True) + 1] == pytest.approx(0.9 * S.RHO_C)
+
+
+def test_handformel_spalte_nennt_ihre_nachfrage():
+    """Die Spalte „Handformel %“ rechnet mit der Rechtecknachfrage 7800 Fz/h, nicht mit den Profilen; README und App sagen das."""
+    from rmd_handformel import gewinn_prozent
+    spalte = E.tabelle_fenster(10)["Handformel %"]
+    assert spalte == [E.vz(gewinn_prozent(7800.0, 0.10, k)) for k, _ in E.fenster_zeilen("G2", 10)]
+    for text in (README, (WURZEL / "app.py").read_text(encoding="utf-8")):
+        assert "Rechtecknachfrage von 7800 Fz/h" in text
 
 
 def test_handformel_zahlen_im_text():

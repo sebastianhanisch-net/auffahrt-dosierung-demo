@@ -1,6 +1,6 @@
 # Auffahrt-Dosierung: wann hilft ALINEA? – Streamlit-Demo
 
-Drittes Stück der Linie **Verkehrsfluss** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Die App ist noch nicht deployt (vorgesehene Adresse: `sebastianhanisch-auffahrt-dosierung-demo`); der Code liegt in [sebastianhanisch-net/auffahrt-dosierung-demo](https://github.com/sebastianhanisch-net/auffahrt-dosierung-demo). Vehikel ist **ALINEA**, ein Rückkopplungsregler für die Zufahrtsdosierung (englisch ramp metering) einer Auffahrt; gerechnet wird auf dem **Zelltransmissionsmodell** (englisch Cell Transmission Model, CTM) mit einer Einfädelstelle. Aufgabe: messen, **wann** eine Dosierung die Gesamtverzögerung senkt und wann nicht, wenn der Kapazitätsabfall im Stau (englisch capacity drop) bekannt, falsch geschätzt oder zeitlich begrenzt ist. Alle Zahlen sind Annahmen und erfundene Daten eines Lehrmodells, keine Verkehrsplanung und keine Beratung. Verwandt in derselben Linie sind zelltransmission-demo, kapazitaetsabfall-demo, stringstabilitaet-demo und nagel-schreckenberg-demo; sie sind hier nur benannt, nicht verlinkt.
+Drittes Stück der Linie **Verkehrsfluss** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Die App läuft unter [sebastianhanisch-auffahrt-dosierung-demo.streamlit.app](https://sebastianhanisch-auffahrt-dosierung-demo.streamlit.app/); der Code liegt in [sebastianhanisch-net/auffahrt-dosierung-demo](https://github.com/sebastianhanisch-net/auffahrt-dosierung-demo). Vehikel ist **ALINEA**, ein Rückkopplungsregler für die Zufahrtsdosierung (englisch ramp metering) einer Auffahrt; gerechnet wird auf dem **Zelltransmissionsmodell** (englisch Cell Transmission Model, CTM) mit einer Einfädelstelle. Aufgabe: messen, **wann** eine Dosierung die Gesamtverzögerung senkt und wann nicht, wenn der Kapazitätsabfall im Stau (englisch capacity drop) bekannt, falsch geschätzt oder zeitlich begrenzt ist. Alle Zahlen sind Annahmen und erfundene Daten eines Lehrmodells, keine Verkehrsplanung und keine Beratung. Verwandt in derselben Linie sind zelltransmission-demo, kapazitaetsabfall-demo, stringstabilitaet-demo und nagel-schreckenberg-demo; sie sind hier nur benannt, nicht verlinkt.
 
 ## Warum dieses Problem
 
@@ -65,7 +65,7 @@ Die Kriterien stehen vor dem ersten Lauf im Kopf von `tools/rmd_make_tables.py`.
 
 ### Sprung gegen Anstieg (Handbeispiel, ohne Zufall)
 
-Bei einer Rechtecknachfrage (6000 plus 1800 Fz/h, eine Stunde lang) liefert ALINEA (K_R 200, κ 0,94) bei Abfall 10 % dieselbe Verzögerung wie ohne Dosierung, 608,2 Fz·h: der Stau ist da, bevor die gemessene Dichte unter den Sollwert fällt, und die Rate bleibt bei 1800 Fz/h. Die Handformel der Punktwarteschlange rechnet für dieselbe Nachfrage 1820/3 = 606,67 Fz·h ohne Dosierung und mit Sollwert 0,94 einen Gewinn von 191,77 Fz·h (31,6 %); sie erklärt das Vorzeichen des Gewinns, aber nicht seine Größe. Beim langsamen Anstieg (von 0,55 auf 1,04 Kapazität in 20 Minuten, Plateau 1 Stunde, Abstieg 30 Minuten; ALINEA mit K_R 50) dosiert ALINEA, und bei diesem einen Anstiegsprofil folgt das Vorzeichen κ − 0,90, bis auf 0,98: bei κ 0,88 und 0,90 verliert sie (−49,7 und −22,7 %), bei 0,94 gewinnt sie +24,2 %, und bei 0,98 dosiert sie nicht mehr (Verzögerung wie ohne Dosierung).
+Bei einer Rechtecknachfrage (6000 plus 1800 Fz/h, eine Stunde lang) liefert ALINEA (K_R 200, κ 0,94) bei Abfall 10 % dieselbe Verzögerung wie ohne Dosierung, 608,2 Fz·h: Die Strecke bricht sofort zusammen, danach fließen an der Einfädelzelle nur 6750 Fz/h ab, und die Messzelle dahinter misst 67,5 Fz/km, weniger als den Sollwert von 70,5 Fz/km. Für ALINEA ist dort freier Verkehr, die Rate bleibt bei 1800 Fz/h. Die Handformel der Punktwarteschlange rechnet für dieselbe Nachfrage 1820/3 = 606,67 Fz·h ohne Dosierung und mit Sollwert 0,94 einen Gewinn von 191,77 Fz·h (31,6 %); sie erklärt das Vorzeichen des Gewinns, aber nicht seine Größe. Beim langsamen Anstieg (von 0,55 auf 1,04 Kapazität in 20 Minuten, Plateau 1 Stunde, Abstieg 30 Minuten; ALINEA mit K_R 50) dosiert ALINEA, und bei diesem einen Anstiegsprofil folgt das Vorzeichen κ − 0,90, bis auf 0,98: bei κ 0,88 und 0,90 verliert sie (−49,7 und −22,7 %), bei 0,94 gewinnt sie +24,2 %, und bei 0,98 dosiert sie nicht mehr (Verzögerung wie ohne Dosierung).
 
 <!-- TAB:sprung -->
 | Nachfrage | Einstellung | Verzögerung (Fz·h) | gegen ohne Dosierung (%) |
@@ -82,6 +82,8 @@ Bei einer Rechtecknachfrage (6000 plus 1800 Fz/h, eine Stunde lang) liefert ALIN
 <!-- /TAB -->
 
 ### Das Sollwert-Fenster der festen Einstellung (Satz A, K_R 200, Schwelle, unbegrenzter Speicher)
+
+Die Spalte „Handformel %“ rechnet nicht mit den Profilen der Erzeuger, sondern mit einer Rechtecknachfrage von 7800 Fz/h über eine Stunde (Punktwarteschlange).
 
 Abfall 5 %, 100 Bewertungsprofile je Erzeuger:
 
@@ -160,12 +162,12 @@ Die Prozentzahlen streuen: die beiden Hälften zu je 50 Bewertungsprofilen weich
 <!-- TAB:annahmen -->
 **Annahmen.** Alle Zahlen (Strecke, Fundamentaldiagramm, Nachfrage, Abfall, Einfädelregel, Reglerparameter, Raster) sind erfundene Annahmen eines Lehrmodells. Die Dosierung ist **ALINEA mit der Dichte der Messzelle**
 statt der Belegung; ihre Verstärkung $K_R$ (Fz/h je Fz/km) ist nicht mit den Zahlen der Literatur (Fz/h je Prozent Belegung) vergleichbar. Der Kapazitätsabfall ist kein fester Wert; die Spanne 0 bis 15 % ist eine Annahme.
-Das Modell *zeitbegrenzt* (höchstens 15 Minuten je Stau) ist eine **Annahme dieser Demo**: In der Literatur (Stufe Kurzfassung) hielt der durch Dosierung wiederhergestellte Abfluss höchstens 13 Minuten; das ist nicht dasselbe wie die Dauer des Abfalls.
+Das Modell *zeitbegrenzt* (höchstens 15 Minuten je Stau) ist eine **Annahme dieser Demo**; die Dauer ist nicht an der Literatur belegt.
 
 **Grenzen.** Die Gewinne gelten für die erfundenen Profile (Erzeuger G1 und G2), die Strecke und die in den Tabellen genannten Welten; mit anderen Erzeugern ändern sich die Prozentzahlen (G1 und G2 unterscheiden sich schon in den gemessenen Welten, siehe die Tabelle der Welten).
 Die abgestimmte Einstellung kennt den Abfall und den Speicher der Welt und wird auf 40 eigenen Profilen gewählt, das Raster hat 49 Kandidaten (K_R 25 bis 800, Sollwert 0,84 bis 1 und „nie dosieren“) für ALINEA und 15 konstante Raten für den Gegner. Gewinne und Verluste sind Mittel
 über 100 Bewertungsprofile; die Streuung zwischen den zwei Hälften zu je 50 Profilen kann mehrere Prozentpunkte betragen. In einigen Welten ist der Gewinn der abgestimmten Einstellung nicht erkennbar oder negativ (Tabelle der Welten).
-Feldzahlen zu ALINEA und die Originalaufsätze sind nicht gelesen; gegen Messdaten ist nichts geprüft.
+Mit Feldzahlen zu ALINEA vergleicht die Demo nichts; gegen Messdaten ist nichts geprüft.
 
 **Bekannte Probleme.** Das Live-Ergebnis in Experiment 1 beruht auf 40 Profilen: z ist dort ein Richtwert, belegt ist die eingefrorene Reihe mit 100 Profilen. Welten, die nicht eingefroren sind (alle, die die Tabelle der Welten nicht nennt, und Gewicht 2 außer in
 den drei Zähleinheit-Welten), zeigen nur die Live-Rechnung der festen Einstellung.
@@ -185,9 +187,9 @@ Wo die Annahmen enden:
 | **Erfundene Nachfrageprofile (G1 und G2)** | Die Prozentzahlen hängen am Erzeuger: G1 und G2 unterscheiden sich in den Gewinnen deutlich, Feldprofile sind nicht geprüft. | – |
 <!-- /TAB -->
 
-* **Der Browser wurde für diese Demo nicht benutzt:** Die Tests laufen mit Streamlits AppTest; Darstellung und Bedienung im Browser sind nicht geprüft, ebenso kein Lauf unter Linux und kein `streamlit run`.
+* **Keine Tests im Browser:** Die Tests prüfen die Oberfläche mit Streamlits AppTest (in der CI unter Linux); Darstellung und Mausbedienung im Browser prüfen sie nicht.
 * **Die Abfallmodelle sind Annahmen:** welches Modell eine echte Auffahrt beschreibt, zeigen die Messungen dieser Demo nicht; die Befunde gelten je Modell.
-* **Die Literaturangaben** (Papageorgiou und Kotsialos zu ALINEA, Lehrbuchwerte zum Kapazitätsabfall) sind nicht am Original geprüft und stehen nur im 📐-Expander als Lesehinweis.
+* **Die Literaturangaben** stehen im 📐-Expander der App. Die Originalaufsätze zu ALINEA und zum Zelltransmissionsmodell sind dort nach den genannten neueren, frei lesbaren Arbeiten zitiert.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -204,7 +206,7 @@ Der Plan (Messungen eines Vorläufers mit anderen Zufalls-Seeds) wurde mit eigen
 
 ## Tests
 
-`python -m pytest tests -q` (Test-venv, `requirements-dev.txt`): **175 Tests**. Laufzeit 119 s in einem Lauf (rechnerabhängig, Messung vom 2026-12-08).
+`python -m pytest tests -q` (Test-venv, `requirements-dev.txt`): **178 Tests**. Laufzeit 119 s in einem Lauf (rechnerabhängig, Messung vom 2026-12-08).
 
 * **Strecke** (`test_strecke.py`): Handwerte der Punktwarteschlange (Teil B des Handbeispiels), Erhaltung der Fahrzeuge in allen Läufen, der Nullregler und die Rate 1800 sind keine Dosierung, ALINEA stationär bei Dichte gleich κ ρ_c, die Einfädelregel von Hand, jedes Abfallmodell von Hand und mit Zweig-Test (jedes weicht irgendwo ab), der Speicher.
 * **Orakel** (`test_oracle_auffahrt_dosierung.py`): die Verzögerung aus den Summenkurven (Zugang minus Abgang, ohne die Zellsumme der Demo) auf erzeugten Profilen, vier Abfallmodellen und drei Einstellungen; die Handformel in exakten Brüchen gegen eine Schrittrechnung und gegen die Strecke; Randfälle ohne und mit geringer Nachfrage.
@@ -216,7 +218,7 @@ Der Plan (Messungen eines Vorläufers mit anderen Zufalls-Seeds) wurde mit eigen
 * **Aussagen** (`test_claims.py`, `test_texte.py`): jede Tabelle dieser README wird aus den Reihen neu gebildet, die Sätze mit Zahlen sind als Aussagen über ganze Reihen geprüft (Zählungen über alle Sätze und Welten), die App-Texte stehen wörtlich hier, verbotene Formulierungen kommen nicht vor.
 * **Oberfläche:** AppTest-Rauchtest (jeder Button, jeder Regler am Minimum und Maximum), beide Experimente einzeln (`test_app_experimente.py`), Footer, Laufzeit-Importe, `modul_frisch.py`.
 
-Nicht geprüft: der Browser (Darstellung, Mausbedienung), ein Lauf unter Linux und der Streamlit-Server (`streamlit run`).
+Die CI läuft unter Linux (`ubuntu-latest`). Nicht von Tests geprüft: Darstellung und Mausbedienung im Browser.
 
 ## Dateistruktur
 

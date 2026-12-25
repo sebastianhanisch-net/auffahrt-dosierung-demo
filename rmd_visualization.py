@@ -53,7 +53,7 @@ def build_fenster(serien, delta, hand=None, live=None):
     for name, ks, ps, farbe in serien:
         fig.add_trace(go.Scatter(x=ks, y=ps, mode="lines+markers", name=name, line=dict(color=farbe, width=3), hovertemplate="κ = %{x}: %{y:.1f} %<extra></extra>"))
     if hand is not None:
-        fig.add_trace(go.Scatter(x=hand[0], y=hand[1], mode="lines", name="Handformel (Punktwarteschlange)", line=dict(color=C.COLOR_ABGESTIMMT, width=2, dash="dot"),
+        fig.add_trace(go.Scatter(x=hand[0], y=hand[1], mode="lines", name="Handformel (Rechtecknachfrage 7800 Fz/h)", line=dict(color=C.COLOR_ABGESTIMMT, width=2, dash="dot"),
                                  hovertemplate="κ = %{x}: %{y:.1f} %<extra></extra>"))
     if live is not None:
         fig.add_trace(go.Scatter(x=live[0], y=live[1], mode="markers", name="live (12 Profile)", marker=dict(color="#e69f00", size=9, symbol="diamond"),

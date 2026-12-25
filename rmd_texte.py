@@ -16,12 +16,12 @@ GRENZEN_TABELLE = """
 ANNAHMEN_MARKDOWN = """
 **Annahmen.** Alle Zahlen (Strecke, Fundamentaldiagramm, Nachfrage, Abfall, Einfädelregel, Reglerparameter, Raster) sind erfundene Annahmen eines Lehrmodells. Die Dosierung ist **ALINEA mit der Dichte der Messzelle**
 statt der Belegung; ihre Verstärkung $K_R$ (Fz/h je Fz/km) ist nicht mit den Zahlen der Literatur (Fz/h je Prozent Belegung) vergleichbar. Der Kapazitätsabfall ist kein fester Wert; die Spanne 0 bis 15 % ist eine Annahme.
-Das Modell *zeitbegrenzt* (höchstens 15 Minuten je Stau) ist eine **Annahme dieser Demo**: In der Literatur (Stufe Kurzfassung) hielt der durch Dosierung wiederhergestellte Abfluss höchstens 13 Minuten; das ist nicht dasselbe wie die Dauer des Abfalls.
+Das Modell *zeitbegrenzt* (höchstens 15 Minuten je Stau) ist eine **Annahme dieser Demo**; die Dauer ist nicht an der Literatur belegt.
 
 **Grenzen.** Die Gewinne gelten für die erfundenen Profile (Erzeuger G1 und G2), die Strecke und die in den Tabellen genannten Welten; mit anderen Erzeugern ändern sich die Prozentzahlen (G1 und G2 unterscheiden sich schon in den gemessenen Welten, siehe die Tabelle der Welten).
 Die abgestimmte Einstellung kennt den Abfall und den Speicher der Welt und wird auf 40 eigenen Profilen gewählt, das Raster hat 49 Kandidaten (K_R 25 bis 800, Sollwert 0,84 bis 1 und „nie dosieren“) für ALINEA und 15 konstante Raten für den Gegner. Gewinne und Verluste sind Mittel
 über 100 Bewertungsprofile; die Streuung zwischen den zwei Hälften zu je 50 Profilen kann mehrere Prozentpunkte betragen. In einigen Welten ist der Gewinn der abgestimmten Einstellung nicht erkennbar oder negativ (Tabelle der Welten).
-Feldzahlen zu ALINEA und die Originalaufsätze sind nicht gelesen; gegen Messdaten ist nichts geprüft.
+Mit Feldzahlen zu ALINEA vergleicht die Demo nichts; gegen Messdaten ist nichts geprüft.
 
 **Bekannte Probleme.** Das Live-Ergebnis in Experiment 1 beruht auf 40 Profilen: z ist dort ein Richtwert, belegt ist die eingefrorene Reihe mit 100 Profilen. Welten, die nicht eingefroren sind (alle, die die Tabelle der Welten nicht nennt, und Gewicht 2 außer in
 den drei Zähleinheit-Welten), zeigen nur die Live-Rechnung der festen Einstellung.
@@ -35,7 +35,7 @@ und der Gewinn der Dosierung gegen keine Dosierung.
 |---|---|
 | $v_f$, $w$, $\rho_j$ | Geschwindigkeit im freien Verkehr (100 km/h), Rückwärtswelle (20 km/h), Staudichte (150 Fz/km) je Spur |
 | $Q$, $\rho_c$ | Kapazität der drei Spuren (7500 Fz/h), kritische Dichte (75 Fz/km) |
-| $\delta$ | Kapazitätsabfall: im Stau fließen $(1 - \delta)\,Q$ ab |
+| $\delta$ | Kapazitätsabfall: gilt er, fließen an der Einfädelzelle nur $(1 - \delta)\,Q$ ab |
 | $\kappa$ | Sollwert als Anteil von $\rho_c$ |
 | $K_R$ | Verstärkung des Integralreglers (Fz/h je Fz/km) |
 | $r$ | Freigaberate der Auffahrt (Fz/h), $r_{\min} = 200$, $r_{\max} = 1800$ |
@@ -63,7 +63,7 @@ $$V(\lambda, c) = \tfrac12\,\frac{(\lambda - c)\,\lambda}{c} \quad (\lambda > c)
 
 Ohne Dosierung ist $c = (1 - \delta)\,Q$, mit ALINEA etwa $c = \kappa\,Q$; der Gewinn $V(\lambda,(1-\delta)Q) - V(\lambda,\kappa Q)$ hat das Vorzeichen von $\kappa - (1 - \delta)$. Das ist Rechnung am Warteschlangendiagramm: sie erklärt das Vorzeichen, nicht die Größe.
 
-**Literatur.** ALINEA: Papageorgiou, Hadj-Salem und Blosseville (1991) und Feldberichte (u. a. 1997, Transportation Research Record 1603); gelesen sind nur Kurzfassungen und neuere Arbeiten, die die Reglerform bestätigen (arXiv 2604.23240, 2601.06311, jeweils Teile über eine Seitenzusammenfassung),
-Feldzahlen sind nicht gelesen. Kapazitätsabfall und Wiederherstellung durch Dosierung: Cassidy und Rudjanakanoknad (2005, Transportation Research Part B 39(10), 896–913; Kurzfassung gelesen). Feldversuch Boulevard Périphérique Paris: Haj-Salem und Papageorgiou (1995, Transportation Research Part A 29(4), 303–319; Kurzfassung).
-Als Hinweis, nicht als Beleg: in einer fremden Simulation (arXiv 2111.06610, Teile gelesen) war ALINEA mit der kritischen Belegung als Sollwert etwa so schlecht wie keine Steuerung. CTM: Daganzo (1994 und 1995, Transportation Research Part B), nicht gelesen. Alle Literaturangaben vor Veröffentlichung am Original prüfen.
+**Literatur.** ALINEA geht auf Papageorgiou, Hadj-Salem und Blosseville (1991) zurück; die Reglerform (die Rate wird um eine Verstärkung mal Soll- minus Messwert der Belegung stromab der Einfädelung nachgeführt) ist zitiert nach Riehl, Kouvelas und Makridis (arXiv 2604.23240, Abschnitt 2.1.2).
+Das Zelltransmissionsmodell geht auf Daganzo (1994, 1995) zurück, zitiert nach Boyles, Lownes und Unnikrishnan, *Transportation Network Analysis* (arXiv 2502.05182, Abschnitt 9.7); dort steht in Abschnitt 9.2.2 auch die Einfädelregel mit dem mittleren der drei Werte.
+Zum Kapazitätsabfall nennen Han u. a. (arXiv 2602.22019, Einleitung) aus der empirischen Literatur Werte von 3 bis 18 % an aktiven Engpässen verschiedener Orte.
 """

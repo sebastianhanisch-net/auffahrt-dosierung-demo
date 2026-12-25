@@ -47,7 +47,7 @@ with st.container(key="kopf"):
     st.title("🚦 Auffahrt-Dosierung: wann hilft ALINEA?")
 st.markdown(
     """
-Eine **Auffahrt-Dosierung** (englisch ramp metering) hält Fahrzeuge an der Auffahrt zurück, damit auf der Autobahn weniger Stau entsteht. **ALINEA** ist die einfachste Regel dafür: Ein **Integralregler** stellt die
+Eine **Auffahrt-Dosierung** (englisch ramp metering) hält Fahrzeuge an der Auffahrt zurück, damit auf der Autobahn weniger Stau entsteht. **ALINEA** ist eine einfache Regel dafür: Ein **Integralregler** stellt die
 Freigaberate der Auffahrt so nach, dass die gemessene Dichte hinter der Einfädelung einen **Sollwert** hält (einen Anteil κ der kritischen Dichte). Das lohnt sich in diesem Modell nur, wenn ein zusammengebrochener Verkehr
 weniger Fahrzeuge je Stunde abfließen lässt als ein fließender: dem **Kapazitätsabfall** δ. Gemessen wird in **Fahrzeugstunden Verzögerung**, gegen eine Strecke ohne Dosierung, gegen eine auf denselben 40 Profilen
 abgestimmte konstante Rate (15 Raten gegen 49 ALINEA-Kandidaten) und gegen eine nicht abgestimmte feste Einstellung. Die Antwort auf „Wann hilft ALINEA?“ hat vier Teile: der Sollwert im Verhältnis zu 1 − δ, der Platz auf der Auffahrt (**Auffahrtsspeicher**), das Modell des Abfalls und die Zähleinheit.
@@ -64,7 +64,7 @@ with st.expander("So funktioniert die Auffahrt-Dosierung", expanded=True):
         r"""
 1. **Strecke.** Drei Spuren, 24 Zellen à 0,278 km, Zeitschritt 10 s (CFL-Zahl 1). Je Spur das Dreiecksdiagramm der Linie ($v_f = 100$ km/h, $w = 20$ km/h, $\rho_j = 150$ Fz/km), zusammen
    Kapazität $Q = 7500$ Fz/h und kritische Dichte $\rho_c = 75$ Fz/km. In Zelle 12 fädelt die Auffahrt ein; die Hauptstrecke hat Vorrang $p$ (0,5 bis 0,9).
-2. **Kapazitätsabfall.** Ist die Einfädelzelle gestaut, fließen nur $(1 - \delta)\,Q$ ab, mit $\delta$ = 0 bis 15 %. Vier **Modelle** legen fest, wann der Abfall gilt: *Schwelle* (solange die Nachfrage die Kapazität übersteigt),
+2. **Kapazitätsabfall.** Gilt der Abfall, fließen an der Einfädelzelle nur $(1 - \delta)\,Q$ ab, mit $\delta$ = 0 bis 15 %. Vier **Modelle** legen fest, wann der Abfall gilt: *Schwelle* (solange die Nachfrage die Kapazität übersteigt),
    *Hysterese* (aus erst unter der abgesenkten Kapazität), *Zwei Kapazitäten* (solange die Zelle davor gestaut ist) und *zeitbegrenzt* (wie Zwei Kapazitäten, aber höchstens 15 Minuten je Stau; die 15 Minuten sind eine Annahme).
 3. **ALINEA.** Alle 60 Sekunden wird die Freigaberate $r$ nachgeführt: $r \leftarrow r + K_R\,(\kappa\,\rho_c - \rho_{13})$, begrenzt auf 200 bis 1800 Fz/h, mit der gemessenen Dichte $\rho_{13}$ der Zelle 13. Liegt sie über dem Sollwert, wird gebremst.
    Die **feste Einstellung** der Demo ist $K_R = 200$ mit wählbarem Sollwert $\kappa$; die **abgestimmte** Einstellung wählt $K_R$ und $\kappa$ aus einem Raster von 49 Kandidaten (darunter „nie dosieren“) auf 40 eigenen Profilen.
@@ -152,7 +152,7 @@ st.markdown("---")
 st.subheader("🔬 Experiment 2: Das Sollwert-Fenster")
 st.markdown(
     "Die **Handformel** der Punktwarteschlange sagt das Vorzeichen: Ohne Dosierung fließt im Stau nur $(1 - \\delta)\\,Q$ ab, mit ALINEA etwa $\\kappa\\,Q$; die Dosierung gewinnt genau dann, wenn $\\kappa > 1 - \\delta$. "
-    "Die Strecke zeigt, wo das gilt und wo nicht: Der Gewinn **verschwindet bei Sollwerten nahe 1 (G2) oder schrumpft (G1)**; eine Ursache ist, dass der Eingriff dann zu spät kommt (Handbeispiel unten)."
+    "Die Strecke zeigt, wo das gilt und wo nicht: Der Gewinn **verschwindet bei Sollwerten nahe 1 (G2) oder schrumpft (G1)**; im Anstiegsbeispiel unten (Abfall 10 %, K_R 50) erreicht die Dichte den Sollwert 0,98 vor dem Zusammenbruch nicht und liegt danach darunter."
 )
 d2 = st.select_slider("Kapazitätsabfall δ (%) für das Fenster", C.DELTA_WAHL, value=10, key="e2_delta")
 serien, hand = E.fenster_serien(int(d2))
@@ -162,6 +162,7 @@ if live and live[0] == settings and live[1] == int(d2):
     live_punkte = ([k for k, _, _ in live[2]], [p for _, p, _ in live[2]])
 st.plotly_chart(build_fenster(serien, int(d2) / 100.0, hand=hand, live=live_punkte), width="stretch", key="fenster_chart")
 st.dataframe(E.tabelle_fenster(int(d2)), hide_index=True, width="stretch")
+st.caption("Die Spalte und die Linie „Handformel“ rechnen nicht mit den Profilen der Erzeuger, sondern mit einer Rechtecknachfrage von 7800 Fz/h über eine Stunde (Punktwarteschlange).")
 kind, text = E.verdikt_fenster(int(d2))
 getattr(st, kind)(text)
 with st.expander("Das Fenster der Seitenleiste live nachmessen"):
@@ -176,7 +177,7 @@ with st.expander("Das Fenster der Seitenleiste live nachmessen"):
     elif live:
         st.info("Die Seitenleiste oder der Abfall hat sich seit der letzten Messung geändert: bitte erneut nachmessen.")
 
-st.markdown("**Sprunghafte Nachfrage gegen langsamen Anstieg** (Handbeispiel, ohne Zufall, eine Stunde, Abfall 10 %): Beim Sprung dieses Handbeispiels ist der Stau da, bevor die gemessene Dichte unter den Sollwert fällt.")
+st.markdown("**Sprunghafte Nachfrage gegen langsamen Anstieg** (Handbeispiel, ohne Zufall, eine Stunde, Abfall 10 %): Beim Sprung dieses Handbeispiels misst die Zelle hinter der Einfädelung nach dem Zusammenbruch 67,5 Fz/km, weniger als den Sollwert von 70,5 Fz/km: ALINEA bremst nicht.")
 st.dataframe(E.tabelle_sprung_anstieg(E.sprung_anstieg()), hide_index=True, width="stretch")
 kind, text = E.verdikt_sprung_anstieg(E.sprung_anstieg())
 getattr(st, kind)(text)

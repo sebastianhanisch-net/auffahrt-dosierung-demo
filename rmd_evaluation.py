@@ -200,7 +200,7 @@ def verdikt_fenster(delta_prozent: int):
         z = fenster_zeilen(erz, delta_prozent)
         teile.append(f"{erz}: erkennbarer Gewinn bei κ = {liste_text(kappa_liste(z, 'gewinn'))}, erkennbarer Verlust bei κ = {liste_text(kappa_liste(z, 'verlust'))}")
     kopf = (f"Abfall {delta_prozent} %, 1 − Abfall = {dez(1 - d, 2)} (Handformel: Gewinn genau für κ > {dez(1 - d, 2)}; Schwelle, unbegrenzter Speicher, 100 Profile je Erzeuger, K_R {dez(C.K_R_FEST, 0)}). ")
-    return "info", kopf + "; ".join(teile) + ". Erkennbar heißt |z| ≥ 2; bei Sollwerten nahe 1 verschwindet der Gewinn (G2) oder schrumpft (G1); eine Ursache ist, dass der Eingriff zu spät kommt (Handbeispiel)."
+    return "info", kopf + "; ".join(teile) + ". Erkennbar heißt |z| ≥ 2; bei Sollwerten nahe 1 verschwindet der Gewinn (G2) oder schrumpft (G1); im Anstiegsbeispiel (unten, Abfall 10 %, K_R 50) erreicht die Dichte den Sollwert 0,98 vor dem Zusammenbruch nicht und liegt danach darunter."
 
 
 def verdikt_fenster_live(zeilen, delta_prozent: int, s: Settings):
@@ -230,9 +230,9 @@ def verdikt_sprung_anstieg(h: dict):
     g = lambda k: 100.0 * (a["0.10|keine"] - a[f"0.10|alinea_{k}"]) / a["0.10|keine"]  # noqa: E731
     gleich = abs(s["0.10|alinea_0.94"] - s["0.10|keine"]) < 1e-6
     return "info", (
-        f"Bei der Sprungnachfrage {'liefert' if gleich else 'liefert nicht'} ALINEA dieselbe Verzögerung wie ohne Dosierung ({dez(s['0.10|keine'], 1)} Fz·h): der Stau ist da, bevor die gemessene Dichte etwas auslöst. "
+        f"Bei der Sprungnachfrage {'liefert' if gleich else 'liefert nicht'} ALINEA dieselbe Verzögerung wie ohne Dosierung ({dez(s['0.10|keine'], 1)} Fz·h): nach dem Zusammenbruch misst die Zelle hinter der Einfädelung (1 − 0,10) · 75 = 67,5 Fz/km, weniger als den Sollwert 0,94 · 75 = 70,5 Fz/km, deshalb bremst ALINEA nicht. "
         f"Beim langsamen Anstieg (Abfall 10 %, 1 − Abfall = 0,90) ändert ALINEA die Verzögerung bei κ 0,88 um {vz(g(0.88))} %, bei 0,92 um {vz(g(0.92))} %, bei 0,94 um {vz(g(0.94))} % und bei 0,98 um {vz(g(0.98))} % "
-        "(positiv: Gewinn). Bei dem Sprung des Handbeispiels (Abfall 10 %, Sollwert 0,94) lässt der Stau ALINEA nichts zu tun."
+        "(positiv: Gewinn)."
     )
 
 
