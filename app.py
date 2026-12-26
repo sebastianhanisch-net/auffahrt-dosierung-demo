@@ -59,6 +59,17 @@ Weiter unten: **🎯 Ergebnis (Experiment 1)**, **❓ Vier Kernfragen**, **🔬 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/auffahrt-dosierung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine Ampel an der Auffahrt lässt Autos einzeln auf die Autobahn. Hier lohnt sich das Warten nur, wenn ein Stau weniger Autos durchlässt als eine volle, aber noch fließende Strecke, und wenn die Ampel so eingestellt ist, dass sie mehr durchbringt als der Stau. Bremst sie zu stark, schadet sie. Bremst sie zu spät, bleibt der Stau. Die Demo rechnet erfundene Tagesverläufe durch und vergleicht eine passend eingestellte Ampel, eine fest eingestellte und einen starren Takt mit dem Fall ohne Ampel. Gezählt wird die verlorene Zeit auf der Autobahn und auf der Auffahrt zusammen. Alle Werte sind angenommen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/auffahrt-dosierung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Auffahrt-Dosierung", expanded=True):
     st.markdown(
         r"""
@@ -204,6 +215,26 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/auffahrt-dosierung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Autobahn mit einer Auffahrt, die Nachfrage im Tagesverlauf und der Kapazitätsabfall. Gesucht ist, ob eine Dosierung der Auffahrt die gesamte Verzögerung senkt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $Q$, $\rho_c$ | größter Fluss der Strecke (Kapazität) und die Dichte, bei der er erreicht wird |
+| $\delta$ | Kapazitätsabfall: Anteil der Kapazität, der im Stau verloren geht |
+| $r$ | Freigaberate der Auffahrt in Fahrzeugen je Stunde |
+| $\kappa$ | Sollwert als Anteil der kritischen Dichte |
+| $K_R$ | wie stark der Regler auf eine Abweichung reagiert |
+| $\rho_{13}$ | gemessene Dichte hinter der Einfädelung |
+| $V$, $G$ | Verzögerung in Fahrzeugstunden; Gewinn gegen den Fall ohne Dosierung |
+| $\lambda$, $c$ | Nachfrage und Abfluss in der Überschlagsrechnung von Hand |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/auffahrt-dosierung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.MATHE_MARKDOWN)
 
 st.markdown("---")
